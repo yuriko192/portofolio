@@ -43,13 +43,64 @@ hold_canvas.width = CANVAS_SIZE;
 hold_canvas.height = CANVAS_SIZE;
 const g_hold = hold_canvas.getContext("2d");
 
-//screen refresh utility worker
-const screen_update = new Worker("screen.js");
-screen_update.onmessage = (e) => {
-    drawboard();
-    draw_shadow();
-    draw();
-};
+function createScreenUpdater(onTick) {
+    const startFallback = () => {
+        onTick();
+        const intervalId = setInterval(onTick, 1000 / 60);
+        return {
+            terminate: () => clearInterval(intervalId),
+        };
+    };
+
+    if (window.location.protocol === "file:" || typeof Worker === "undefined") {
+        return startFallback();
+    }
+
+    try {
+        const worker = new Worker("screen.js");
+        let handle = {
+            terminate: () => worker.terminate(),
+        };
+        worker.onmessage = onTick;
+        worker.onerror = () => {
+            worker.terminate();
+            const fallback = startFallback();
+            handle.terminate = fallback.terminate;
+        };
+        return handle;
+    } catch (e) {
+        return startFallback();
+    }
+}
+
+function createPutTimer(onTimeout) {
+    const startFallback = () => {
+        const timeoutId = setTimeout(onTimeout, 500);
+        return {
+            terminate: () => clearTimeout(timeoutId),
+        };
+    };
+
+    if (window.location.protocol === "file:" || typeof Worker === "undefined") {
+        return startFallback();
+    }
+
+    try {
+        const worker = new Worker("timer.js");
+        let handle = {
+            terminate: () => worker.terminate(),
+        };
+        worker.onmessage = onTimeout;
+        worker.onerror = () => {
+            worker.terminate();
+            const fallback = startFallback();
+            handle.terminate = fallback.terminate;
+        };
+        return handle;
+    } catch (e) {
+        return startFallback();
+    }
+}
 
 //initialize variable
 let r = board.size;
@@ -60,10 +111,16 @@ let poss = {
 };
 let curr, tetri_queue, hold, filled, rotation, seed;
 let put_counter; // block placer timer worker
+let screen_update; // screen refresh utility worker
 let bag = [];
 
 //start program
 initial();
+screen_update = createScreenUpdater(() => {
+    drawboard();
+    draw_shadow();
+    draw();
+});
 update();
 
 //=========================Drawing Utility Function=============================
@@ -394,14 +451,13 @@ function move(newx, newy) {
         } else {
             //bottom movement impossible, start block filler timer
             if (put_counter == undefined) {
-                put_counter = new Worker("timer.js");
-                put_counter.onmessage = (e) => {
+                put_counter = createPutTimer(() => {
                     fillblock();
                     try {
                         put_counter.terminate();
                         put_counter = undefined;
                     } catch (exc) {}
-                };
+                });
             }
         }
     }
@@ -482,6 +538,9 @@ function success_rot() {
 
 //==============================Input Function==================================
 document.addEventListener("keydown", function (ev) {
+    if ([32, 37, 38, 39, 40].includes(ev.keyCode)) {
+        ev.preventDefault();
+    }
     switch (ev.keyCode) {
         case 37:
             //Left
