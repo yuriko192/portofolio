@@ -1,5 +1,50 @@
 window.PROJECTS_DATA = [
   {
+    "image": "./assets/Projects/TiketCorporate.png",
+    "title": "Tiket.com For Corporate",
+    "desc": "A service from tiket.com specialized for corporate user",
+    "details": {
+      "desc": "Tiket.com For Corporate is a feature from tiket that provides specialized services for corporate users such as user management, centralized booking, approval system, reporting, custom booking form, API system, and many more. This service combines the many features and services available in tiket, aggregates them, and add additional service to ensure every corporate client can have a better experience using tiket.com. The system is built using Go, HTTP, Kafka, MySql, MongoDB, and Redis",
+      "client": {
+        "name": "Tiket.com",
+        "image": "./assets/Projects/TiketDotCom.png"
+      },
+      "frameworks": [
+        "Go",
+        "MySql",
+        "MongoDB",
+        "Redis",
+        "Kafka"
+      ],
+      "images": [
+        "./assets/Projects/TiketCorporate.png",
+      ]
+    }
+  },
+  {
+    "image": "./assets/Projects/TiketAccom.png",
+    "title": "Tiket Accomodation",
+    "desc": "A product of tiket.com providing users the ability to book travel accomodation",
+    "details": {
+      "desc": "Tiket Accomodation is a service in Tiket.com thats focused in serving options for travel accomodation such as Hotel, Home Rentals, Villas, Apartments, and many more. The system is built to handle the high throughput of tiket service while at the same time being always up to date with every integrator's data given the limited RPS that they provide. The system is compromised of several services working together built using Go, Java, Http, Kafka, RxJava, MongoDB, Redis, and Kafka",
+      "client": {
+        "name": "Tiket.com",
+        "image": "./assets/Projects/TiketDotCom.png"
+      },
+      "frameworks": [
+        "Go",
+        "Java",
+        "RxJava",
+        "MongoDB",
+        "Redis",
+        "Kafka"
+      ],
+      "images": [
+        "./assets/Projects/TiketAccom.png",
+      ]
+    }
+  },
+  {
     "image": "./assets/Projects/TokopediaPromo.png",
     "title": "Promotion Rule Engine",
     "desc": "An engine in Tokopedia that validate and calculate the promotion given to a user",
@@ -145,6 +190,10 @@ window.PROJECTS_DATA = [
     "desc": "a personal homelab used to host personal projects & apps",
     "details": {
       "desc": "This personal homelab is used to host multiple application such as a personal password manager, home media server, dns level adblock, web server, proxy manager, and many more. This homelab uses debian as it's OS, and mostly docker to run it's program.",
+      "client": {
+        "name": "Personal",
+        "image": "./assets/Clients/Personal.png"
+      },
       "frameworks": [
         "Debian",
         "Nginx",
@@ -225,12 +274,15 @@ window.PROJECTS_DATA = [
     "desc": "a small minesweeper game built using vanilla js and p5.js",
     "details": {
       "desc": "A recreation of the classic minesweeper game built using basic javascript to run the logic and p5.js library to render the playable field grid",
+      "client": {
+        "name": "Personal",
+        "image": "./assets/Clients/Personal.png"
+      },
       "showcase": {
         "title": "Link to Showcase",
         "url": "./games/minesweeper/index.html"
       },
       "frameworks": [
-        "P5.js",
         "vanilla js"
       ],
       "images": [
@@ -244,6 +296,10 @@ window.PROJECTS_DATA = [
     "desc": "a small tetris game built using basic vanilla js, html, and css",
     "details": {
       "desc": "A recreation of the classic tetris game, built fully using vanilla js, html, and css. utilizing web worker to handle the background refresh, and update",
+      "client": {
+        "name": "Personal",
+        "image": "./assets/Clients/Personal.png"
+      },
       "showcase": {
         "title": "Link to Showcase",
         "url": "./games/tetris/index.html"

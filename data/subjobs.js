@@ -16,7 +16,7 @@ window.SUBJOBS_DATA = [
   },
   {
     spans: "",
-    desc: "UI Designer",
-    icon: "🖼️"
+    desc: "Embedded System Engineer",
+    icon: "▣"
   }
 ];
