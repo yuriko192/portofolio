@@ -37,14 +37,14 @@
 
       const thumbWrap = document.createElement('div');
       thumbWrap.className =
-        'h-28 w-full shrink-0 overflow-hidden rounded-xl border border-slate-200/70 bg-slate-100 sm:h-24 sm:w-32 dark:border-white/10 dark:bg-slate-800';
+        'flex h-28 w-full shrink-0 items-center justify-center overflow-hidden rounded-xl border border-slate-200/70 bg-slate-100 p-2 sm:h-24 sm:w-32 dark:border-white/10 dark:bg-slate-100';
 
       const img = document.createElement('img');
       img.src = work.image || '';
       img.alt = work.title || '';
       img.loading = 'lazy';
       img.className =
-        'h-full w-full object-cover object-top transition-transform duration-500';
+        'h-full w-full object-contain object-center';
       thumbWrap.appendChild(img);
 
       const contentWrap = document.createElement('div');
@@ -55,14 +55,8 @@
       companyEl.textContent = work.title || '';
       contentWrap.appendChild(companyEl);
 
-      const rawDesc = String(work.desc || '');
-      let role = '';
-      let summary = rawDesc;
-      if (rawDesc.includes(' - ')) {
-        const parts = rawDesc.split(' - ');
-        role = parts[0];
-        summary = parts.slice(1).join(' - ');
-      }
+      const role = String(work.role || '').trim();
+      const summary = String(work.desc || '');
 
       if (role) {
         const roleBadge = document.createElement('span');
@@ -72,10 +66,12 @@
         contentWrap.appendChild(roleBadge);
       }
 
-      const summaryEl = document.createElement('p');
-      summaryEl.className = 'mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300';
-      summaryEl.textContent = summary;
-      contentWrap.appendChild(summaryEl);
+      if (summary) {
+        const summaryEl = document.createElement('p');
+        summaryEl.className = 'mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300';
+        summaryEl.textContent = summary;
+        contentWrap.appendChild(summaryEl);
+      }
 
       card.appendChild(thumbWrap);
       card.appendChild(contentWrap);

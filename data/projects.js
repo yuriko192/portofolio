@@ -119,7 +119,7 @@ window.PROJECTS_DATA = [
     }
   },
   {
-    "image": "./assets/Projects/Confins.PNG",
+    "image": "./assets/Projects/Confins_R3.jpg",
     "title": "Confins",
     "desc": "A core banking system developed to be the backbone of Indonesian finances",
     "details": {
