@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Neon Arena</title>
+	<!-- No favicon exists; an empty one stops the browser requesting /favicon.ico. -->
+	<link rel="icon" href="data:,">
+	<style>
+		html, body {
+			margin: 0;
+			height: 100%;
+			overflow: hidden;
+			background: #04040a;
+		}
+		/* Ids must match CANVAS_ID in src/platform/platform_js.odin. */
+		#stage {
+			position: fixed;
+			inset: 0;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			background: #04040a;
+		}
+		#canvas {
+			display: block;
+			flex: none;
+		}
+		#error {
+			display: none;
+			max-width: 32em;
+			padding: 1.5em;
+			color: #ff4d8d;
+			font: 16px/1.5 ui-monospace, monospace;
+			text-align: center;
+		}
+	</style>
+</head>
+<body>
+	<div id="stage">
+		<canvas id="canvas"></canvas>
+		<div id="error"></div>
+	</div>
+	<script src="odin.js"></script>
+	<script src="wgpu.js"></script>
+	<script>
+		(async () => {
+			const stage = document.getElementById("stage");
+
+			// Steps to turn WebGPU on, matched to the browser. iOS browsers all run on WebKit, so they follow Safari.
+			function webgpuHelp() {
+				const ua = navigator.userAgent;
+				const ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+				const linux = /Linux/.test(ua) && !/Android/.test(ua);
+				const chromium = (name, scheme) => ({
+					enable: `In ${name}, open ${scheme}://flags, enable "Unsafe WebGPU Support"` +
+						(linux ? ` and "Vulkan"` : "") + ", then relaunch the browser.",
+					blocked: `In ${name}, open ${scheme}://flags, enable "Override software rendering list"` +
+						(linux ? `, "Unsafe WebGPU Support" and "Vulkan"` : "") +
+						`, then relaunch. Check ${scheme}://gpu for details.`,
+				});
+
+				if (ios) return {
+					enable: "On iPhone or iPad, update to iOS 26 or later. On older versions, open Settings > Apps > Safari > Advanced > Feature Flags, turn on WebGPU, then reload.",
+					blocked: "On iPhone or iPad, update to the latest iOS version.",
+				};
+				if (/Firefox\//.test(ua)) return {
+					enable: "In Firefox, open about:config, set dom.webgpu.enabled to true, then reload.",
+					blocked: "In Firefox, open about:config, set gfx.webgpu.ignore-blocklist to true, then reload. Check about:support for details.",
+				};
+				if (/Edg\//.test(ua)) return chromium("Edge", "edge");
+				if (/OPR\//.test(ua)) return chromium("Opera", "opera");
+				if (navigator.brave) return chromium("Brave", "brave");
+				if (/Chrome\//.test(ua)) return chromium("Chrome", "chrome");
+				if (/Safari\//.test(ua)) return {
+					enable: "In Safari, update to Safari 26 or later. On older versions, open Develop > Feature Flags, turn on WebGPU, then reload.",
+					blocked: "In Safari, update macOS to the latest version.",
+				};
+				return {
+					enable: "Use a recent Chrome, Edge, Safari or Firefox with WebGPU turned on.",
+					blocked: "Update the graphics driver or try another browser.",
+				};
+			}
+
+			function fail(message) {
+				document.getElementById("canvas").style.display = "none";
+				const error = document.getElementById("error");
+				error.textContent = message;
+				error.style.display = "block";
+			}
+
+			// Browsers hide navigator.gpu outside secure contexts, e.g. when served from a LAN IP over plain HTTP.
+			if (!window.isSecureContext) {
+				fail("Neon Arena needs WebGPU, which browsers only allow over HTTPS or from localhost. Open it via http://localhost instead.");
+				return;
+			}
+			if (!navigator.gpu) {
+				fail("Neon Arena needs WebGPU, which this browser has turned off. " + webgpuHelp().enable);
+				return;
+			}
+			// navigator.gpu can exist with no usable adapter, e.g. on a blocklisted GPU driver.
+			if (!(await navigator.gpu.requestAdapter())) {
+				fail("Neon Arena needs WebGPU, but the browser found no usable GPU. " + webgpuHelp().blocked);
+				return;
+			}
+
+			const mem = new odin.WasmMemoryInterface();
+			const gpu = new odin.WebGPUInterface(mem);
+
+			// Backs the `neon_web` foreign import in src/platform/platform_js.odin.
+			const neonWeb = {
+				viewport_size: (ptr) => {
+					const out = mem.loadF64Array(ptr, 2);
+					out[0] = window.innerWidth;
+					out[1] = window.innerHeight;
+				},
+				fullscreen_enter: () => {
+					// The result arrives as a fullscreenchange or fullscreenerror event.
+					stage.requestFullscreen().catch(() => {});
+				},
+				fullscreen_exit: () => {
+					document.exitFullscreen().catch(() => {});
+				},
+				fullscreen_active: () => document.fullscreenElement !== null,
+			};
+
+			try {
+				await odin.runWasm("neon_arena.wasm", null, { wgpu: gpu.getInterface(), neon_web: neonWeb }, mem);
+			} catch (e) {
+				console.error(e);
+				fail("Neon Arena failed to start: " + e.message);
+			}
+		})();
+	</script>
+</body>
+</html>

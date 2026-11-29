@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000">
+  <defs>
+    <pattern id="grid" width="80" height="80" patternUnits="userSpaceOnUse">
+      <path d="M80 0H0V80" fill="none" stroke="#1b1f3a" stroke-width="2"/>
+    </pattern>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="1600" height="1000" fill="#04040a"/>
+  <rect width="1600" height="1000" fill="url(#grid)"/>
+  <g filter="url(#glow)" fill="none" stroke-width="6">
+    <polygon points="800,440 840,540 800,515 760,540" stroke="#38f2ff"/>
+    <line x1="800" y1="420" x2="800" y2="300" stroke="#38f2ff" stroke-dasharray="20 18"/>
+    <polygon points="520,260 560,300 520,340 480,300" stroke="#ff4d8d"/>
+    <polygon points="1120,300 1160,340 1120,380 1080,340" stroke="#ff4d8d"/>
+    <polygon points="430,700 480,700 455,655" stroke="#ffd447"/>
+    <polygon points="1180,690 1230,690 1205,645" stroke="#ffd447"/>
+    <circle cx="1040" cy="760" r="18" stroke="#7dff7a"/>
+    <circle cx="610" cy="560" r="14" stroke="#7dff7a"/>
+  </g>
+  <text x="800" y="860" text-anchor="middle" font-family="ui-monospace, monospace" font-size="96" font-weight="700" fill="#38f2ff" filter="url(#glow)" letter-spacing="12">NEON ARENA</text>
+</svg>

@@ -117,6 +117,32 @@
           scGroup.appendChild(link);
           this._metaEl.appendChild(scGroup);
         }
+
+        if (details.repository && details.repository.url) {
+          const repoGroup = document.createElement('div');
+          const repoHeading = document.createElement('h3');
+          repoHeading.className =
+            'text-xs font-semibold tracking-wider text-slate-500 uppercase dark:text-slate-400';
+          repoHeading.textContent = 'Source Code';
+          repoGroup.appendChild(repoHeading);
+
+          const repoLink = document.createElement('a');
+          repoLink.className =
+            'mt-2 inline-flex items-center gap-1.5 rounded-lg border border-slate-300 px-3.5 py-2 text-sm font-medium text-slate-900 transition hover:bg-slate-100 dark:border-white/20 dark:text-white dark:hover:bg-white/10';
+          repoLink.href = details.repository.url;
+          repoLink.target = '_blank';
+          repoLink.rel = 'noopener noreferrer';
+
+          const repoText = document.createElement('span');
+          repoText.textContent = details.repository.title || details.repository.url;
+          repoLink.appendChild(repoText);
+          repoLink.appendChild(
+            window.PortfolioUtils.createArrowUpRightIcon('h-4 w-4 shrink-0')
+          );
+
+          repoGroup.appendChild(repoLink);
+          this._metaEl.appendChild(repoGroup);
+        }
       }
 
       this._modalEl.classList.remove('hidden');
