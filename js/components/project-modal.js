@@ -180,7 +180,7 @@
 
       const panel = document.createElement('div');
       panel.className =
-        'relative z-50 flex min-h-[78vh] max-h-[92vh] w-full max-w-4xl flex-col overflow-y-auto rounded-2xl border border-slate-200/80 bg-white/95 shadow-2xl backdrop-blur-xl dark:border-white/10 dark:bg-slate-900/95';
+        'relative z-50 flex min-h-[60vh] max-h-[80vh] w-full max-w-4xl flex-col overflow-y-auto rounded-2xl border border-slate-200/80 bg-white/95 shadow-2xl backdrop-blur-xl dark:border-white/10 dark:bg-slate-900/95';
 
       const banner = document.createElement('div');
       banner.className =
