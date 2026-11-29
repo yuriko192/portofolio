@@ -2,9 +2,9 @@ window.PROJECTS_DATA = [
   {
     "image": "./assets/Projects/NeonArena.svg",
     "title": "Neon Arena",
-    "desc": "a neon top-down arena shooter built in Odin, running natively and in the browser via WebAssembly and WebGPU",
+    "desc": "a top-down shooter game built using Odin and WebGPU, running natively and in the browser",
     "details": {
-      "desc": "Neon Arena is a top-down arena shooter written in Odin. Survive waves of chasing and shooting enemies, collect pickups, and pick upgrades between encounters. The renderer is built on WebGPU through wgpu, so the same code runs as a native desktop app and in the browser as a WebAssembly build. The browser version needs WebGPU enabled.",
+      "desc": "Neon Arena is a top-down shooter game written in Odin. Built as a proof of concept of WebGPU and the odin programming language with the assistance of AI tools. The game is built on WebGPU through Odin's Wgpu integration, rendered using custom WGSL script, and built natively for local installation, and using WASM for the browser.",
       "client": {
         "name": "Personal",
         "image": "./assets/Clients/Personal.png"
@@ -19,9 +19,9 @@ window.PROJECTS_DATA = [
       },
       "frameworks": [
         "Odin",
+        "WGSL",
         "WebAssembly",
         "WebGPU",
-        "WGSL"
       ],
       "images": [
         "./assets/Projects/NeonArena.svg"
