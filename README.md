@@ -2,19 +2,16 @@
 
 Site: [https://ivan19.netlify.app/](https://ivan19.netlify.app/)
 
-Personal portfolio site, currently built using Sveltekit
+Personal portfolio site built with vanilla Web Components (`HTMLElement` / `customElements`) and Tailwind CSS v4 (`@tailwindcss/browser@4`), with no frameworks or build tools required.
 
 ## Developing
 
-Make a new branch, and create a PR to the master
+Make a new branch, and create a PR to `master`.
 
-To run the local dev environment, run one of these command
+To view the site locally, double-click `index.html` to open it directly in your browser (`file://`), or serve the repository root with any static file server:
+
 ```bash
-npm run dev # to access from a single device
-# OR
-npm run devHost # to access from another device in the network
+python3 -m http.server
 ```
 
-The beta site will then be accessible in [netlify](https://app.netlify.com/)
-
-once the PR is merged it will be deployed to [the site](https://ivan19.netlify.app/)
+Once the PR is merged, it will be deployed to [the site](https://ivan19.netlify.app/).

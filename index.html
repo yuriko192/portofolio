@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="./favicon.ico" />
+  <title>Ivan Wijaya - Software Engineer</title>
+  <script>
+    (function () {
+      try {
+        var theme = localStorage.getItem('theme');
+        if (theme === 'dark' || (theme === null && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.classList.remove('dark');
+        }
+      } catch (e) {
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.classList.add('dark');
+        }
+      }
+    })();
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+    @custom-variant dark (&:where(.dark, .dark *));
+  </style>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="bg-white text-slate-950 dark:bg-slate-950 dark:text-slate-100">
+  <portfolio-background></portfolio-background>
+
+  <div id="app" class="mx-auto min-h-screen max-w-7xl overflow-hidden px-6 pt-2 pb-16 sm:px-8 dark:text-slate-100">
+    <portfolio-navbar
+      brand="IVAN.W"
+      github-url="https://github.com/Ivan-Wij"
+      cv-url="https://drive.google.com/file/d/1uVZdRZIvT5WF19So0d63yTEizPci3YvQ/view?usp=sharing"
+    ></portfolio-navbar>
+
+    <portfolio-hero
+      name="Ivan Wijaya"
+      avatar="./assets/self.png"
+      subtitle="A passionate software engineer focused on web technologies"
+    >
+      With a strong foundation in backend technologies, I specialize in creating robust and efficient solution
+      that's able to solve problems at any scale.
+      I occasionally also dive into the frontend development and craft interfaces that's intuitive and user
+      friendly.
+      This dual expertise enables me to bridge the gap between the server and the user's browser, delivering
+      end-to-end solutions that stands out.
+    </portfolio-hero>
+
+    <role-list data-source="SUBJOBS_DATA"></role-list>
+    <project-list title="Featured Projects" data-source="PROJECTS_DATA"></project-list>
+    <experience-list title="Work Experiences" data-source="WORKS_DATA"></experience-list>
+  </div>
+
+  <project-modal></project-modal>
+
+  <script src="./data/subjobs.js"></script>
+  <script src="./data/projects.js"></script>
+  <script src="./data/works.js"></script>
+  <script src="./js/utils.js"></script>
+  <script src="./js/components/portfolio-background.js"></script>
+  <script src="./js/components/portfolio-navbar.js"></script>
+  <script src="./js/components/portfolio-hero.js"></script>
+  <script src="./js/components/role-list.js"></script>
+  <script src="./js/components/project-card.js"></script>
+  <script src="./js/components/project-list.js"></script>
+  <script src="./js/components/experience-card.js"></script>
+  <script src="./js/components/experience-list.js"></script>
+  <script src="./js/components/project-modal.js"></script>
+  <script src="./js/main.js"></script>
+</body>
+</html>
