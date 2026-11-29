@@ -1,5 +1,34 @@
 window.PROJECTS_DATA = [
   {
+    "image": "./assets/Projects/NeonArena.svg",
+    "title": "Neon Arena",
+    "desc": "a neon top-down arena shooter built in Odin, running natively and in the browser via WebAssembly and WebGPU",
+    "details": {
+      "desc": "Neon Arena is a top-down arena shooter written in Odin. Survive waves of chasing and shooting enemies, collect pickups, and pick upgrades between encounters. The renderer is built on WebGPU through wgpu, so the same code runs as a native desktop app and in the browser as a WebAssembly build. The browser version needs WebGPU enabled.",
+      "client": {
+        "name": "Personal",
+        "image": "./assets/Clients/Personal.png"
+      },
+      "showcase": {
+        "title": "Play in Browser",
+        "url": "./games/neon-arena/index.html"
+      },
+      "repository": {
+        "title": "View on GitHub",
+        "url": "https://github.com/yuriko192/odin-shooter"
+      },
+      "frameworks": [
+        "Odin",
+        "WebAssembly",
+        "WebGPU",
+        "WGSL"
+      ],
+      "images": [
+        "./assets/Projects/NeonArena.svg"
+      ]
+    }
+  },
+  {
     "image": "./assets/Projects/TiketCorporate.png",
     "title": "Tiket.com For Corporate",
     "desc": "A service from tiket.com specialized for corporate user",
