@@ -1,0 +1,21 @@
+js/components/project-modal.js
+  s_1d0c8d919e09bf::t_b9f092647b30c5 60,77,240
+  s_1d0c8d919e09bf::t_1988df1cd0da7a 101,110,126,135
+  s_1d0c8d919e09bf::t_6cdb66853b7bec 187,219
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.11",
+  "base_commit_sha": "4f243898012473048fdc7faec3418019edf1298c",
+  "prompts": {},
+  "sessions": {
+    "s_1d0c8d919e09bf": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6b4309a0-920b-4c7c-95fc-dab5084a1ed4",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "ivan-wij <ivan.wijaya@tiket.com>"
+    }
+  }
+}
