@@ -311,6 +311,10 @@ window.PROJECTS_DATA = [
         "title": "Link to Showcase",
         "url": "./games/minesweeper/index.html"
       },
+      "repository": {
+        "title": "View on GitHub",
+        "url": "https://github.com/yuriko192/testing/tree/master/Minesweeper"
+      },
       "frameworks": [
         "vanilla js"
       ],
@@ -332,6 +336,10 @@ window.PROJECTS_DATA = [
       "showcase": {
         "title": "Link to Showcase",
         "url": "./games/tetris/index.html"
+      },
+      "repository": {
+        "title": "View on GitHub",
+        "url": "https://github.com/yuriko192/Tetris-JS"
       },
       "frameworks": [
         "html",
