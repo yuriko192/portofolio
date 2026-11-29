@@ -57,6 +57,7 @@
 
         if (details.client && details.client.name) {
           const clientGroup = document.createElement('div');
+          clientGroup.className = 'min-[350px]:col-span-2 md:col-span-1';
           const clientHeading = document.createElement('h3');
           clientHeading.className =
             'text-xs font-semibold tracking-wider text-slate-500 uppercase dark:text-slate-400';
@@ -73,6 +74,7 @@
 
         if (Array.isArray(details.frameworks) && details.frameworks.length > 0) {
           const fwGroup = document.createElement('div');
+          fwGroup.className = 'min-[350px]:col-span-2 md:col-span-1';
           const fwHeading = document.createElement('h3');
           fwHeading.className =
             'text-xs font-semibold tracking-wider text-slate-500 uppercase dark:text-slate-400';
@@ -96,6 +98,7 @@
 
         if (details.showcase && details.showcase.url) {
           const scGroup = document.createElement('div');
+          scGroup.className = 'min-[350px]:flex min-[350px]:flex-col min-[350px]:items-start md:block';
           const scHeading = document.createElement('h3');
           scHeading.className =
             'text-xs font-semibold tracking-wider text-slate-500 uppercase dark:text-slate-400';
@@ -104,7 +107,7 @@
 
           const link = document.createElement('a');
           link.className =
-            'mt-2 inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-3.5 py-2 text-sm font-medium text-white transition hover:bg-slate-700 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-slate-300';
+            'mt-2 flex w-full items-center justify-center min-[350px]:inline-flex min-[350px]:w-auto min-[350px]:flex-1 gap-1.5 rounded-lg bg-slate-900 px-3.5 py-2 text-sm font-medium text-white transition hover:bg-slate-700 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-slate-300';
           link.href = details.showcase.url;
 
           const linkText = document.createElement('span');
@@ -120,6 +123,7 @@
 
         if (details.repository && details.repository.url) {
           const repoGroup = document.createElement('div');
+          repoGroup.className = 'min-[350px]:flex min-[350px]:flex-col min-[350px]:items-start md:block';
           const repoHeading = document.createElement('h3');
           repoHeading.className =
             'text-xs font-semibold tracking-wider text-slate-500 uppercase dark:text-slate-400';
@@ -128,7 +132,7 @@
 
           const repoLink = document.createElement('a');
           repoLink.className =
-            'mt-2 inline-flex items-center gap-1.5 rounded-lg border border-slate-300 px-3.5 py-2 text-sm font-medium text-slate-900 transition hover:bg-slate-100 dark:border-white/20 dark:text-white dark:hover:bg-white/10';
+            'mt-2 flex w-full items-center justify-center min-[350px]:inline-flex min-[350px]:w-auto min-[350px]:flex-1 gap-1.5 rounded-lg border border-slate-300 px-3.5 py-2 text-sm font-medium text-slate-900 transition hover:bg-slate-100 dark:border-white/20 dark:text-white dark:hover:bg-white/10';
           repoLink.href = details.repository.url;
           repoLink.target = '_blank';
           repoLink.rel = 'noopener noreferrer';
@@ -180,7 +184,7 @@
 
       const panel = document.createElement('div');
       panel.className =
-        'relative z-50 flex min-h-[60vh] max-h-[80vh] w-full max-w-4xl flex-col overflow-y-auto rounded-2xl border border-slate-200/80 bg-white/95 shadow-2xl backdrop-blur-xl dark:border-white/10 dark:bg-slate-900/95';
+        'relative z-50 flex min-h-[78vh] max-h-[92vh] w-full max-w-4xl flex-col overflow-y-auto rounded-2xl border border-slate-200/80 bg-white/95 shadow-2xl backdrop-blur-xl dark:border-white/10 dark:bg-slate-900/95';
 
       const banner = document.createElement('div');
       banner.className =
@@ -212,7 +216,7 @@
       banner.appendChild(closeWrap);
 
       const body = document.createElement('div');
-      body.className = 'grid flex-1 grid-cols-1 gap-6 p-6 sm:p-8 md:grid-cols-3';
+      body.className = 'grid flex-1 grid-cols-1 gap-6 p-8 pb-32 md:p-6 md:grid-cols-3 ';
 
       const mainCol = document.createElement('div');
       mainCol.className = 'md:col-span-2';
@@ -233,7 +237,7 @@
       const metaEl = document.createElement('aside');
       metaEl.id = 'modal-meta';
       metaEl.className =
-        'flex flex-col gap-5 border-t border-slate-200/80 pt-5 md:border-t-0 md:border-l md:pt-0 md:pl-6 dark:border-white/10';
+        'grid grid-cols-1 content-start min-[350px]:grid-cols-2 gap-5 border-t border-slate-200/80 pt-5 md:grid-cols-1 md:border-t-0 md:border-l md:pt-0 md:pl-6 dark:border-white/10';
 
       body.appendChild(mainCol);
       body.appendChild(metaEl);
