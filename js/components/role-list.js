@@ -60,7 +60,8 @@
 
       const section = document.createElement('section');
       section.id = 'subjobs-grid';
-      section.className = 'my-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4';
+      section.className =
+        'my-6 grid grid-cols-1 gap-3 transition-[grid-template-columns] duration-300 sm:grid-cols-2 lg:flex lg:flex-row';
       section.setAttribute('aria-label', 'Roles');
 
       const normalized = this.items.map((item) => ({
@@ -69,9 +70,11 @@
         originalDesc: String(item.desc || '').toUpperCase()
       }));
 
+      section.style.setProperty('--role-count', String(Math.max(1, normalized.length)));
+
       normalized.forEach((item, idx) => {
         const card = document.createElement('div');
-        card.className = `group flex items-center gap-3 rounded-2xl border border-slate-200/80 bg-white/20 px-4 py-3.5 shadow-xs backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-slate-300 hover:bg-white/90 hover:shadow-md dark:border-white/10 dark:bg-black/10 dark:hover:border-white/20 dark:hover:bg-black/30${
+        card.className = `subjob-card group flex min-w-0 items-center gap-3 overflow-hidden rounded-2xl border border-slate-200/80 bg-white/20 px-4 py-3.5 shadow-xs backdrop-blur-md transition-all duration-300  hover:border-slate-300 hover:bg-white/90 hover:shadow-md dark:border-white/10 dark:bg-black/10 dark:hover:border-white/20 dark:hover:bg-black/30${
           item.spans ? ` ${item.spans}` : ''
         }`;
 
@@ -80,13 +83,24 @@
           'flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-slate-100/90 text-xl dark:bg-white/10';
         iconBadge.textContent = item.icon;
 
+        const labelWrap = document.createElement('span');
+        labelWrap.className =
+          'relative min-w-0 text-sm font-semibold tracking-wider text-slate-800 dark:text-slate-100';
+
+        const ghostLabel = document.createElement('span');
+        ghostLabel.setAttribute('aria-hidden', 'true');
+        ghostLabel.className = 'invisible block truncate pr-1';
+        ghostLabel.textContent = item.originalDesc;
+
         const labelEl = document.createElement('span');
-        labelEl.className =
-          'truncate text-sm font-semibold tracking-wider text-slate-800 dark:text-slate-100';
+        labelEl.className = 'absolute inset-0 truncate';
         labelEl.textContent = item.originalDesc;
 
+        labelWrap.appendChild(ghostLabel);
+        labelWrap.appendChild(labelEl);
+
         card.appendChild(iconBadge);
-        card.appendChild(labelEl);
+        card.appendChild(labelWrap);
 
         card.addEventListener('mouseenter', () => {
           let iteration = 0;
